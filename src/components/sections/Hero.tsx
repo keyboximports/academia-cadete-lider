@@ -26,9 +26,6 @@ export default function Hero() {
             Ver programas
           </Link>
         </div>
-        <p className="mt-6 w-fit bg-grafito px-3 py-1 text-xs font-semibold text-white">
-          Academia privada. No pertenece ni representa a la PNP.
-        </p>
       </Container>
       {/* Móvil: foto debajo del texto. Pantallas anchas: a la derecha, para leer el letrero. */}
       <div className="relative h-64 md:absolute md:inset-y-0 md:right-0 md:-z-10 md:h-auto md:w-3/5">
