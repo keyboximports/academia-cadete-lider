@@ -2,14 +2,18 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { CheckboxField, TextArea, TextField } from '@/components/ui/FormField'
+import Honeypot from '@/components/ui/Honeypot'
 import Notice from '@/components/ui/Notice'
+import { SPAM_MESSAGE, useSpamGuard } from '@/hooks/useSpamGuard'
 import { buttonClass } from '@/lib/button'
 import { submitContact, type ContactResult } from '@/lib/contact'
 import { contactSchema, type ContactValues } from '@/lib/schemas'
+import { contactCooldownSeconds, markContactSent } from '@/lib/spam'
 
 export default function ContactForm() {
   const [result, setResult] = useState<ContactResult | null>(null)
   const [failure, setFailure] = useState('')
+  const { trapRef, looksAutomated } = useSpamGuard()
   const {
     register,
     handleSubmit,
@@ -24,9 +28,13 @@ export default function ContactForm() {
   const onSubmit = handleSubmit(async (values) => {
     setFailure('')
     setResult(null)
+    if (looksAutomated()) return setFailure(SPAM_MESSAGE)
+    const wait = contactCooldownSeconds()
+    if (wait) return setFailure(`Ya enviaste un mensaje. Espera ${wait} segundos.`)
     try {
       const outcome = await submitContact(values)
       setResult(outcome)
+      if (outcome.kind !== 'whatsapp') markContactSent()
       if (outcome.kind === 'sent') reset()
     } catch (error) {
       setFailure(error instanceof Error ? error.message : 'Ocurrió un error.')
@@ -58,6 +66,7 @@ export default function ContactForm() {
         />
       </div>
       <TextArea label="Mensaje" error={errors.message?.message} {...register('message')} />
+      <Honeypot ref={trapRef} />
       <CheckboxField
         label="Acepto que usen mis datos para responder esta consulta."
         error={errors.consent?.message}

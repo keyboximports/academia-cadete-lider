@@ -11,6 +11,13 @@ const phone = z
   .trim()
   .regex(/^(\+?51\s?)?9\d{2}\s?\d{3}\s?\d{3}$/, 'Celular de 9 dígitos que empiece con 9.')
 
+const newPassword = z
+  .string()
+  .min(8, 'Mínimo 8 caracteres.')
+  .max(72, 'Máximo 72 caracteres.')
+  .regex(/[A-Za-z]/, 'Incluye al menos una letra.')
+  .regex(/\d/, 'Incluye al menos un número.')
+
 export const contactSchema = z.object({
   name,
   email,
@@ -33,12 +40,7 @@ export const registerSchema = z
     name,
     email,
     phone,
-    password: z
-      .string()
-      .min(8, 'Mínimo 8 caracteres.')
-      .max(72, 'Máximo 72 caracteres.')
-      .regex(/[A-Za-z]/, 'Incluye al menos una letra.')
-      .regex(/\d/, 'Incluye al menos un número.'),
+    password: newPassword,
     confirmPassword: z.string().min(1, 'Repite tu contraseña.'),
     consent: z.boolean().refine(Boolean, 'Debes aceptar la política de privacidad.'),
   })
@@ -46,6 +48,18 @@ export const registerSchema = z
     path: ['confirmPassword'],
     message: 'Las contraseñas no coinciden.',
   })
+
+export const recoverSchema = z.object({ email })
+
+export const newPasswordSchema = z
+  .object({ password: newPassword, confirmPassword: z.string().min(1, 'Repite tu contraseña.') })
+  .refine((data) => data.password === data.confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'Las contraseñas no coinciden.',
+  })
+
+export type RecoverValues = z.infer<typeof recoverSchema>
+export type NewPasswordValues = z.infer<typeof newPasswordSchema>
 
 export const profileSchema = z.object({ name, phone })
 

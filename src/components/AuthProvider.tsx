@@ -28,6 +28,9 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       signUp: authService.signUp,
       signOut: authService.signOut,
       updateProfile: authService.updateProfile,
+      requestPasswordReset: authService.requestPasswordReset,
+      canResetPassword: authService.canResetPassword,
+      updatePassword: authService.updatePassword,
     }),
     [user, loading],
   )

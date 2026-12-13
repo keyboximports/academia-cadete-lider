@@ -49,6 +49,11 @@ export default function LoginPage() {
           error={errors.password?.message}
           {...register('password')}
         />
+        <p className="text-right text-sm">
+          <Link to="/recuperar" className="font-bold text-verde underline">
+            ¿Olvidaste tu contraseña?
+          </Link>
+        </p>
         <div aria-live="polite">{failure && <Notice>{failure}</Notice>}</div>
         <button type="submit" disabled={isSubmitting} className={buttonClass('primary', 'w-full')}>
           {isSubmitting ? 'Ingresando…' : 'Ingresar'}

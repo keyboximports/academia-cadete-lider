@@ -6,6 +6,7 @@ const messages: Record<string, string> = {
   invalid_credentials: 'Correo o contraseña incorrectos.',
   email_not_confirmed: 'Confirma tu correo antes de iniciar sesión.',
   user_already_exists: 'Ya existe una cuenta con ese correo.',
+  same_password: 'La contraseña nueva debe ser distinta de la anterior.',
   weak_password: 'La contraseña es demasiado débil.',
   over_email_send_rate_limit: 'Demasiados intentos. Espera unos minutos.',
 }
@@ -69,6 +70,28 @@ export const supabaseAuth: AuthService = {
   async signOut() {
     const supabase = await getSupabase()
     const { error } = await supabase.auth.signOut()
+    if (error) throw toError(error)
+  },
+
+  async requestPasswordReset(email) {
+    const supabase = await getSupabase()
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/nueva-contrasena`,
+    })
+    if (error) throw toError(error)
+    return {}
+  },
+
+  async canResetPassword() {
+    // El enlace del correo abre una sesión temporal al cargar la página.
+    const supabase = await getSupabase()
+    const { data } = await supabase.auth.getSession()
+    return Boolean(data.session)
+  },
+
+  async updatePassword(password) {
+    const supabase = await getSupabase()
+    const { error } = await supabase.auth.updateUser({ password })
     if (error) throw toError(error)
   },
 

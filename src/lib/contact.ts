@@ -12,7 +12,13 @@ export async function submitContact(values: ContactValues): Promise<ContactResul
     const { error } = await supabase
       .from('contact_messages')
       .insert({ name, email, phone, message })
-    if (error) throw new Error('No pudimos enviar tu mensaje. Inténtalo otra vez.')
+    if (error) {
+      throw new Error(
+        error.message.includes('rate_limit')
+          ? 'Recibimos demasiados mensajes seguidos. Inténtalo más tarde.'
+          : 'No pudimos enviar tu mensaje. Inténtalo otra vez.',
+      )
+    }
     return { kind: 'sent' }
   }
 

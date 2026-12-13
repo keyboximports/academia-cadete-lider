@@ -19,5 +19,10 @@ export interface AuthService {
   /** `needsConfirmation` es true cuando hay que confirmar el correo antes de entrar. */
   signUp(data: SignUpData): Promise<{ needsConfirmation: boolean }>
   signOut(): Promise<void>
+  /** En modo demostración devuelve `demoPath`, porque no hay correo que enviar. */
+  requestPasswordReset(email: string): Promise<{ demoPath?: string }>
+  /** True si quien visita puede fijar una contraseña nueva (llegó con un enlace válido). */
+  canResetPassword(): Promise<boolean>
+  updatePassword(password: string): Promise<void>
   updateProfile(data: Pick<AuthUser, 'name' | 'phone'>): Promise<void>
 }

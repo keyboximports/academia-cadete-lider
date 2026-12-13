@@ -3,8 +3,10 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useLocation } from 'react-router-dom'
 import { CheckboxField, TextField } from '@/components/ui/FormField'
+import Honeypot from '@/components/ui/Honeypot'
 import Notice from '@/components/ui/Notice'
 import { useAuth } from '@/hooks/useAuth'
+import { SPAM_MESSAGE, useSpamGuard } from '@/hooks/useSpamGuard'
 import { buttonClass } from '@/lib/button'
 import { registerSchema, type RegisterValues } from '@/lib/schemas'
 
@@ -12,6 +14,7 @@ export default function RegisterPage() {
   const { signUp } = useAuth()
   const { state } = useLocation()
   const [failure, setFailure] = useState('')
+  const { trapRef, looksAutomated } = useSpamGuard()
   const [confirmEmail, setConfirmEmail] = useState('')
   const {
     register,
@@ -32,6 +35,7 @@ export default function RegisterPage() {
 
   const onSubmit = handleSubmit(async ({ name, email, phone, password }) => {
     setFailure('')
+    if (looksAutomated()) return setFailure(SPAM_MESSAGE)
     try {
       const { needsConfirmation } = await signUp({ name, email, phone, password })
       if (needsConfirmation) setConfirmEmail(email)
@@ -90,6 +94,7 @@ export default function RegisterPage() {
           error={errors.confirmPassword?.message}
           {...register('confirmPassword')}
         />
+        <Honeypot ref={trapRef} />
         <CheckboxField
           label={
             <>

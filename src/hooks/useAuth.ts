@@ -1,10 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { AuthService, AuthUser } from '@/lib/auth'
 
-export interface AuthContextValue extends Pick<
-  AuthService,
-  'signIn' | 'signUp' | 'signOut' | 'updateProfile'
-> {
+export interface AuthContextValue extends Omit<AuthService, 'getUser' | 'onChange'> {
   user: AuthUser | null
   loading: boolean
 }

@@ -65,8 +65,17 @@ contacto no envía nada a un servidor: ofrece continuar por WhatsApp si hay núm
 1. Crea un proyecto en [supabase.com](https://supabase.com).
 2. Ejecuta `supabase/schema.sql` en el editor SQL (tabla de mensajes con seguridad por filas).
 3. En **Authentication > URL Configuration**, define la URL del sitio y agrega
-   `https://tu-dominio/panel/perfil` (y `http://localhost:5173/panel/perfil`) a las redirecciones.
+   `https://tu-dominio/panel/perfil` y `https://tu-dominio/nueva-contrasena` (y las mismas rutas
+   en `http://localhost:5173`) a las redirecciones.
 4. Completa las variables de entorno y reinicia el servidor.
+
+## Recuperación de contraseña y spam
+
+- **Contraseña olvidada:** `/recuperar` envía el enlace y `/nueva-contrasena` guarda la nueva. En modo
+  demostración no hay correos: se muestra un enlace de prueba.
+- **Spam:** los formularios tienen un campo trampa y rechazan envíos instantáneos; el de contacto
+  espera 60 segundos entre envíos. El límite que no se puede saltar está en `supabase/schema.sql`
+  (vuelve a ejecutarlo si ya lo habías hecho).
 
 ## Antes de publicar
 
@@ -76,7 +85,7 @@ contacto no envía nada a un servidor: ofrece continuar por WhatsApp si hay núm
 - [ ] Ajustar el texto "Precios referenciales de ejemplo" en `src/components/sections/Pricing.tsx`.
 - [ ] Cambiar las ilustraciones de `src/assets/` por fotos propias.
 - [ ] Revisar `src/pages/LegalPage.tsx` con un asesor legal.
-- [ ] Añadir protección contra spam al formulario (por ejemplo, CAPTCHA o límite de envíos).
+- [ ] Activar CAPTCHA en Supabase Auth si aparecen registros falsos (requiere integrar el widget).
 
 **Foto o video en el hero:** en `src/components/sections/Hero.tsx` cambia la imagen, o usa
 `<video autoPlay muted loop playsInline poster={hero}>` con las mismas clases.

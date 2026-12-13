@@ -7,10 +7,12 @@ import SiteLayout from '@/layouts/SiteLayout'
 import HomePage from '@/pages/HomePage'
 import LegalPage from '@/pages/LegalPage'
 import LoginPage from '@/pages/LoginPage'
+import NewPasswordPage from '@/pages/NewPasswordPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import ClassesPage from '@/pages/panel/ClassesPage'
 import ProfilePage from '@/pages/panel/ProfilePage'
 import ProgressPage from '@/pages/panel/ProgressPage'
+import RecoverPage from '@/pages/RecoverPage'
 import RegisterPage from '@/pages/RegisterPage'
 
 export default function App() {
@@ -26,7 +28,13 @@ export default function App() {
               <Route element={<AuthLayout />}>
                 <Route path="ingresar" element={<LoginPage />} />
                 <Route path="registro" element={<RegisterPage />} />
+                <Route path="recuperar" element={<RecoverPage />} />
               </Route>
+            </Route>
+
+            {/* Fuera de GuestRoute: el enlace de recuperación ya trae una sesión. */}
+            <Route element={<AuthLayout />}>
+              <Route path="nueva-contrasena" element={<NewPasswordPage />} />
             </Route>
 
             <Route path="panel" element={<ProtectedRoute />}>

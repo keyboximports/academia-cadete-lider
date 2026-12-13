@@ -18,6 +18,8 @@ interface Session {
 const USERS_KEY = 'acl.demo.users'
 const SESSION_KEY = 'acl.demo.session'
 const SESSION_MS = 1000 * 60 * 60 * 24
+const RECOVERY_KEY = 'acl.demo.recovery'
+const RECOVERY_MS = 1000 * 60 * 15
 
 const listeners = new Set<(user: AuthUser | null) => void>()
 
@@ -74,6 +76,15 @@ function startSession(userId: string) {
   notify()
 }
 
+function recoveryUserId(): string | null {
+  try {
+    const recovery = JSON.parse(sessionStorage.getItem(RECOVERY_KEY) ?? 'null')
+    return recovery && recovery.expiresAt > Date.now() ? recovery.userId : null
+  } catch {
+    return null
+  }
+}
+
 export const demoAuth: AuthService = {
   async getUser() {
     return currentUser()
@@ -121,6 +132,35 @@ export const demoAuth: AuthService = {
   async signOut() {
     localStorage.removeItem(SESSION_KEY)
     notify()
+  },
+
+  async requestPasswordReset(email) {
+    const user = read<StoredUser[]>(USERS_KEY, []).find(
+      (item) => item.email === email.toLowerCase(),
+    )
+    if (!user) return {}
+    sessionStorage.setItem(
+      RECOVERY_KEY,
+      JSON.stringify({ userId: user.id, expiresAt: Date.now() + RECOVERY_MS }),
+    )
+    return { demoPath: '/nueva-contrasena' }
+  },
+
+  async canResetPassword() {
+    return recoveryUserId() !== null
+  },
+
+  async updatePassword(password) {
+    const userId = recoveryUserId()
+    if (!userId) throw new Error('El enlace venció. Pide uno nuevo.')
+    const salt = toHex(crypto.getRandomValues(new Uint8Array(16)))
+    const hash = await hashPassword(password, salt)
+    const users = read<StoredUser[]>(USERS_KEY, []).map((item) =>
+      item.id === userId ? { ...item, salt, hash } : item,
+    )
+    localStorage.setItem(USERS_KEY, JSON.stringify(users))
+    sessionStorage.removeItem(RECOVERY_KEY)
+    startSession(userId)
   },
 
   async updateProfile({ name, phone }) {
