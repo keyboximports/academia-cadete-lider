@@ -5,6 +5,7 @@ export type IconName =
   | 'brain'
   | 'book'
   | 'compass'
+  | 'waves'
   | 'pin'
   | 'mail'
   | 'whatsapp'

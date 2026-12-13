@@ -16,7 +16,7 @@ export default function Programs() {
             description="Dos frentes de trabajo para un solo objetivo."
           />
         </Reveal>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {programs.map((program) => (
             <li key={program.title}>
               <Reveal className="h-full">

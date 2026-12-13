@@ -20,6 +20,13 @@ export const programs: Program[] = [
     topics: ['Fondo', 'Series de velocidad', 'Acondicionamiento general'],
   },
   {
+    icon: 'waves',
+    area: 'Física',
+    title: 'Natación',
+    description: 'Aprende o mejora tu nado para afrontar la prueba en piscina con seguridad.',
+    topics: ['Técnica de nado', 'Respiración y resistencia', 'Control de tiempos'],
+  },
+  {
     icon: 'target',
     area: 'Física',
     title: 'Simulacros de pruebas PNP',
