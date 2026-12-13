@@ -1,7 +1,7 @@
 import aula from '@/assets/aula.svg'
 import barras from '@/assets/barras.svg'
 import circuito from '@/assets/circuito.svg'
-import soga from '@/assets/soga.svg'
+import natacion from '@/assets/natacion.svg'
 import type { Facility, Plan, Program, Stat, Testimonial } from '@/types'
 
 export const programs: Program[] = [
@@ -87,7 +87,7 @@ export const testimonials: Testimonial[] = [
 export const facilities: Facility[] = [
   { image: circuito, title: 'Pista y circuito', alt: 'Ilustración de cadetes corriendo' },
   { image: barras, title: 'Zona de barras', alt: 'Ilustración de cadetes haciendo dominadas' },
-  { image: soga, title: 'Trepa y obstáculos', alt: 'Ilustración de un cadete trepando una soga' },
+  { image: natacion, title: 'Natación', alt: 'Ilustración de un cadete nadando en piscina' },
   { image: aula, title: 'Aula académica', alt: 'Ilustración de alumnos en clase' },
 ]
 
