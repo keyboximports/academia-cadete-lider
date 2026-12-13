@@ -10,3 +10,6 @@ dist/
 .netlify/
 .claude/
 coverage/
+
+# Originales de fotos (no se suben)
+fotos/
