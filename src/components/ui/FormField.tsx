@@ -1,4 +1,10 @@
-import { useId, type InputHTMLAttributes, type Ref, type TextareaHTMLAttributes } from 'react'
+import {
+  useId,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type Ref,
+  type TextareaHTMLAttributes,
+} from 'react'
 import Icon from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 
@@ -70,7 +76,9 @@ export function CheckboxField({
   label,
   error,
   ...props
-}: FieldProps & InputHTMLAttributes<HTMLInputElement> & { ref?: Ref<HTMLInputElement> }) {
+}: Omit<FieldProps, 'label'> & { label: ReactNode } & InputHTMLAttributes<HTMLInputElement> & {
+    ref?: Ref<HTMLInputElement>
+  }) {
   const id = useId()
   return (
     <div>

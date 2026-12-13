@@ -3,9 +3,12 @@ import { Link, useLocation } from 'react-router-dom'
 import Logo from '@/components/Logo'
 import Container from '@/components/ui/Container'
 import Icon from '@/components/ui/Icon'
+import { useAuth } from '@/hooks/useAuth'
+import { buttonClass } from '@/lib/button'
 import { navItems } from '@/lib/site'
 
 export default function Header() {
+  const { user } = useAuth()
   const [openKey, setOpenKey] = useState<string | null>(null)
   const location = useLocation()
   // El menú queda abierto solo en la ubicación donde se abrió: al navegar se cierra solo.
@@ -46,6 +49,17 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
+          <Link
+            to={user ? '/panel/perfil' : '/ingresar'}
+            className="py-2 text-sm font-bold text-arena underline-offset-8 hover:underline"
+          >
+            {user ? 'Mi panel' : 'Iniciar sesión'}
+          </Link>
+          {!user && (
+            <Link to="/registro" className={buttonClass('arena')}>
+              Postula ahora
+            </Link>
+          )}
         </nav>
       </Container>
     </header>

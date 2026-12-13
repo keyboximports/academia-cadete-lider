@@ -47,6 +47,9 @@ export const registerSchema = z
     message: 'Las contraseñas no coinciden.',
   })
 
+export const profileSchema = z.object({ name, phone })
+
+export type ProfileValues = z.infer<typeof profileSchema>
 export type ContactValues = z.infer<typeof contactSchema>
 export type LoginValues = z.infer<typeof loginSchema>
 export type RegisterValues = z.infer<typeof registerSchema>
