@@ -13,7 +13,10 @@ export default function Footer() {
           <p className="mt-2 text-sm">
             Preparación física y académica para postulantes a la PNP. {site.city}.
           </p>
-          <ul className="mt-4 flex flex-wrap gap-4 text-sm font-semibold" aria-label="Redes sociales">
+          <ul
+            className="mt-4 flex flex-wrap gap-4 text-sm font-semibold"
+            aria-label="Redes sociales"
+          >
             {site.social.map(({ label, url }) => (
               <li key={label}>
                 {url ? (

@@ -15,3 +15,13 @@
     @apply outline-arena;
   }
 }
+
+@layer components {
+  .stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      theme('colors.arena') 0 16px,
+      theme('colors.grafito') 16px 32px
+    );
+  }
+}

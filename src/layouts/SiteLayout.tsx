@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import ScrollManager from '@/components/ScrollManager'
+import WhatsAppButton from '@/components/WhatsAppButton'
 
 export default function SiteLayout() {
   return (
@@ -18,6 +19,7 @@ export default function SiteLayout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   )
 }
