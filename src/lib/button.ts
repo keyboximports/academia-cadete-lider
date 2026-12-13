@@ -12,7 +12,7 @@ export type ButtonVariant = keyof typeof variants
 export function buttonClass(variant: ButtonVariant = 'primary', className?: string): string {
   return cn(
     'inline-flex min-h-11 items-center justify-center gap-2 px-6 py-2 font-display text-xl uppercase tracking-wider',
-    'transition disabled:pointer-events-none disabled:opacity-60',
+    'transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 motion-reduce:transform-none disabled:pointer-events-none disabled:opacity-60',
     variants[variant],
     className,
   )
