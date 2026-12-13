@@ -34,6 +34,15 @@ export default function About() {
             description="En Academia Cadete Líder el examen se prepara en el campo y en el aula, con la misma exigencia."
           />
         </Reveal>
+        <Reveal className="on-dark mb-6 border-l-8 border-arena bg-verde p-6 text-white sm:p-8">
+          <h3 className="font-display text-4xl uppercase leading-none sm:text-5xl">
+            Te preparamos para <span className="text-arena">ingresar a la primera</span>
+          </h3>
+          <p className="mt-3 max-w-3xl text-lg">
+            Nos enfocamos en la asesoría personalizada y en una enseñanza de calidad: conocemos tu
+            punto de partida, armamos tu plan y seguimos tu avance de cerca.
+          </p>
+        </Reveal>
         <ul className="grid gap-6 md:grid-cols-3">
           {pillars.map((pillar) => (
             <li key={pillar.title}>

@@ -22,8 +22,8 @@ export default function Hero() {
           Fórjate como <span className="text-arena">líder</span>
         </h1>
         <p className="mt-6 max-w-md text-lg text-white">
-          Entrenamiento físico al aire libre y preparación académica para que llegues listo a tu
-          examen de admisión.
+          Asesoría personalizada y enseñanza de calidad, en el campo y en el aula. Nuestra meta:
+          <strong className="text-arena"> que ingreses a la primera.</strong>
         </p>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row">
           <Link to="/registro" className={buttonClass('arena', 'px-10 text-2xl')}>
