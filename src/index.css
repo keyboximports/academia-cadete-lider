@@ -1,3 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-grafito antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-verde;
+  }
+
+  .on-dark :focus-visible {
+    @apply outline-arena;
+  }
+}
