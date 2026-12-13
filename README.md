@@ -46,11 +46,11 @@ La app queda en `http://localhost:5173`.
 
 Copia `.env.example` como `.env.local`. Todas son opcionales.
 
-| Variable                 | Uso                                                 |
-| ------------------------ | --------------------------------------------------- |
-| `VITE_SUPABASE_URL`      | URL del proyecto de Supabase                        |
-| `VITE_SUPABASE_ANON_KEY` | Clave pública `anon`. **Nunca** uses `service_role` |
-| `VITE_WHATSAPP_NUMBER`   | Número con código de país, solo dígitos             |
+| Variable                 | Uso                                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`      | URL del proyecto de Supabase                                                            |
+| `VITE_SUPABASE_ANON_KEY` | Clave pública `publishable` (o la antigua `anon`). **Nunca** `secret` ni `service_role` |
+| `VITE_WHATSAPP_NUMBER`   | Número con código de país, solo dígitos                                                 |
 
 Las variables `VITE_*` quedan visibles en el navegador: no guardes secretos en ellas.
 

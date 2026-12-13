@@ -16,3 +16,6 @@ create policy "Cualquiera puede enviar un mensaje"
   on public.contact_messages for insert
   to anon, authenticated
   with check (true);
+
+-- Desde 2026 Supabase no expone las tablas nuevas a la API sin un permiso explícito.
+grant insert on table public.contact_messages to anon, authenticated;
