@@ -9,14 +9,18 @@ import { navItems } from '@/lib/site'
 
 export default function Header() {
   const { user } = useAuth()
-  const [openKey, setOpenKey] = useState<string | null>(null)
   const location = useLocation()
-  // El menú queda abierto solo en la ubicación donde se abrió: al navegar se cierra solo.
-  const open = openKey === location.key
+  const [menu, setMenu] = useState({ open: false, location })
+  // Cualquier navegación (enlace, atrás o adelante) cierra el menú.
+  if (menu.location !== location) setMenu({ open: false, location })
+  const open = menu.open
+  const setOpen = (value: boolean) => setMenu({ open: value, location })
 
   useEffect(() => {
     if (!open) return
-    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpenKey(null)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenu((current) => ({ ...current, open: false }))
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
@@ -31,7 +35,7 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="menu-principal"
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          onClick={() => setOpenKey(open ? null : location.key)}
+          onClick={() => setOpen(!open)}
         >
           <Icon name={open ? 'close' : 'menu'} />
         </button>
