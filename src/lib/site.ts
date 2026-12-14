@@ -28,7 +28,6 @@ export function whatsappUrl(message: string): string | null {
 export const navItems: NavItem[] = [
   { label: 'La academia', to: '/#academia' },
   { label: 'Programas', to: '/#programas' },
-  { label: 'Resultados', to: '/#resultados' },
   { label: 'Instalaciones', to: '/#instalaciones' },
   { label: 'Planes', to: '/#planes' },
   { label: 'Contacto', to: '/#contacto' },

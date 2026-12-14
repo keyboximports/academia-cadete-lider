@@ -4,7 +4,7 @@ import { navItems, site } from '@/lib/site'
 
 const pending = 'Por completar'
 // Secciones que se muestran en el menú superior pero no en el pie.
-const hiddenInFooter = ['/#academia', '/#resultados']
+const hiddenInFooter = ['/#academia']
 const footerItems = navItems.filter((item) => !hiddenInFooter.includes(item.to))
 
 export default function Footer() {
