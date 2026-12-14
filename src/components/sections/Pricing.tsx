@@ -5,7 +5,7 @@ import Reveal from '@/components/ui/Reveal'
 import SectionHeading from '@/components/ui/SectionHeading'
 import { buttonClass } from '@/lib/button'
 import { cn } from '@/lib/cn'
-import { plans } from '@/lib/content'
+import { plans, vacancies } from '@/lib/content'
 
 export default function Pricing() {
   return (
@@ -16,7 +16,7 @@ export default function Pricing() {
             onDark
             eyebrow="Planes y matrícula"
             title="Elige tu plan"
-            description="Precios referenciales de ejemplo. Confirma montos y vacantes con la academia."
+            description={`Solo ${vacancies} vacantes disponibles. Asegura tu matrícula.`}
           />
         </Reveal>
         <ul className="grid items-stretch gap-6 md:grid-cols-3">

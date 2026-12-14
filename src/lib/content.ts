@@ -91,22 +91,25 @@ export const facilities: Facility[] = [
   { image: aula, title: 'Aula académica', alt: 'Ilustración de alumnos en clase' },
 ]
 
-// Precios de ejemplo en soles.
+// Precios en soles.
+export const vacancies = 40
+
 export const plans: Plan[] = [
   {
     id: 'fisico',
     name: 'Plan Físico',
-    price: 180,
+    price: 280,
     period: 'al mes',
     features: ['Circuitos y resistencia', 'Simulacros de pruebas', 'Control de marcas'],
   },
   {
     id: 'integral',
     name: 'Plan Integral',
-    price: 320,
+    price: 500,
     period: 'al mes',
     features: [
       'Todo el Plan Físico',
+      'Natación',
       'Razonamiento y cultura general',
       'Orientación al postulante',
       'Panel de progreso',
@@ -116,7 +119,7 @@ export const plans: Plan[] = [
   {
     id: 'academico',
     name: 'Plan Académico',
-    price: 200,
+    price: 300,
     period: 'al mes',
     features: ['Razonamiento', 'Cultura general', 'Simulacros tipo examen'],
   },

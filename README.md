@@ -80,9 +80,8 @@ contacto no envía nada a un servidor: ofrece continuar por WhatsApp si hay núm
 ## Antes de publicar
 
 - [ ] Completar dirección, correo, redes, razón social y RUC en `src/lib/site.ts`.
-- [ ] Reemplazar **cifras, testimonios y precios de ejemplo** en `src/lib/content.ts` y luego poner
+- [ ] Reemplazar las **cifras y testimonios de ejemplo** en `src/lib/content.ts` y luego poner
       `resultsAreSample = false`. Publica solo testimonios reales y autorizados.
-- [ ] Ajustar el texto "Precios referenciales de ejemplo" en `src/components/sections/Pricing.tsx`.
 - [ ] Cambiar las ilustraciones de `src/assets/` por fotos propias.
 - [ ] Revisar `src/pages/LegalPage.tsx` con un asesor legal.
 - [ ] Activar CAPTCHA en Supabase Auth si aparecen registros falsos (requiere integrar el widget).
