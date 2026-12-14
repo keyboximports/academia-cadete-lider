@@ -100,7 +100,7 @@ export const plans: Plan[] = [
     name: 'Plan Físico',
     price: 280,
     period: 'al mes',
-    features: ['Circuitos y resistencia', 'Simulacros de pruebas', 'Control de marcas'],
+    features: ['Circuitos y resistencia', 'Natación', 'Simulacros de pruebas', 'Control de marcas'],
   },
   {
     id: 'integral',
