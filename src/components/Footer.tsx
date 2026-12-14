@@ -3,6 +3,9 @@ import Container from '@/components/ui/Container'
 import { navItems, site } from '@/lib/site'
 
 const pending = 'Por completar'
+// Secciones que se muestran en el menú superior pero no en el pie.
+const hiddenInFooter = ['/#academia', '/#resultados']
+const footerItems = navItems.filter((item) => !hiddenInFooter.includes(item.to))
 
 export default function Footer() {
   return (
@@ -33,7 +36,7 @@ export default function Footer() {
         <nav aria-label="Pie de página">
           <p className="font-display text-2xl uppercase text-arena">Secciones</p>
           <ul className="mt-2 space-y-1 text-sm">
-            {navItems.map((item) => (
+            {footerItems.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="hover:text-arena">
                   {item.label}
