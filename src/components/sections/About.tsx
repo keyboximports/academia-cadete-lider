@@ -2,6 +2,7 @@ import Container from '@/components/ui/Container'
 import Icon from '@/components/ui/Icon'
 import Reveal from '@/components/ui/Reveal'
 import SectionHeading from '@/components/ui/SectionHeading'
+import { vacancies } from '@/lib/content'
 import { site } from '@/lib/site'
 import type { IconName } from '@/types'
 
@@ -36,11 +37,13 @@ export default function About() {
         </Reveal>
         <Reveal className="on-dark mb-6 border-l-8 border-arena bg-verde p-6 text-white sm:p-8">
           <h3 className="font-display text-4xl uppercase leading-none sm:text-5xl">
-            Te preparamos para <span className="text-arena">ingresar a la primera</span>
+            Solo {vacancies} alumnos. <span className="text-arena">Enseñanza premium</span>
           </h3>
           <p className="mt-3 max-w-3xl text-lg">
-            Nos enfocamos en la asesoría personalizada y en una enseñanza de calidad: conocemos tu
-            punto de partida, armamos tu plan y seguimos tu avance de cerca.
+            Buscamos únicamente {vacancies} alumnos porque nuestra enseñanza es premium y
+            personalizada. Así nos enfocamos en cada uno desde el primer momento: conocemos tu punto
+            de partida, armamos tu plan y seguimos tu avance de cerca, con un solo objetivo:{' '}
+            <strong className="text-arena">que ingreses a la primera.</strong>
           </p>
         </Reveal>
         <ul className="grid gap-6 md:grid-cols-3">

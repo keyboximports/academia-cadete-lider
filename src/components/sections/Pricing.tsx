@@ -16,7 +16,7 @@ export default function Pricing() {
             onDark
             eyebrow="Planes y matrícula"
             title="Elige tu plan"
-            description={`Solo ${vacancies} vacantes disponibles. Asegura tu matrícula.`}
+            description={`Solo ${vacancies} vacantes: enseñanza premium y personalizada desde el primer día.`}
           />
         </Reveal>
         <ul className="grid items-stretch gap-6 md:grid-cols-3">
