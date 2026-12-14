@@ -2,7 +2,7 @@ import aula from '@/assets/aula.svg'
 import barras from '@/assets/barras.svg'
 import circuito from '@/assets/circuito.svg'
 import natacion from '@/assets/natacion.svg'
-import type { Facility, Plan, Program, Stat, Testimonial } from '@/types'
+import type { Facility, Plan, Program } from '@/types'
 
 export const programs: Program[] = [
   {
@@ -53,34 +53,6 @@ export const programs: Program[] = [
     title: 'Orientación al postulante',
     description: 'Acompañamiento para organizar tu preparación y tus requisitos.',
     topics: ['Cronograma personal', 'Hábitos de estudio', 'Preparación para entrevista'],
-  },
-]
-
-// DATOS DE EJEMPLO: reemplazar con cifras y testimonios reales y autorizados.
-export const resultsAreSample = true
-
-export const stats: Stat[] = [
-  { value: '120+', label: 'Ingresantes' },
-  { value: '85%', label: 'Aprueba la prueba física' },
-  { value: '6', label: 'Días de entrenamiento por semana' },
-  { value: '40', label: 'Cadetes por promoción' },
-]
-
-export const testimonials: Testimonial[] = [
-  {
-    quote: 'Llegué sin poder hacer una barra. Con el plan semanal llegué listo a mi prueba.',
-    author: 'Postulante de ejemplo 1',
-    detail: 'Promoción de muestra',
-  },
-  {
-    quote: 'Los simulacros cronometrados me quitaron los nervios el día del examen.',
-    author: 'Postulante de ejemplo 2',
-    detail: 'Promoción de muestra',
-  },
-  {
-    quote: 'Entrenar y estudiar en el mismo lugar me ayudó a mantener la disciplina.',
-    author: 'Postulante de ejemplo 3',
-    detail: 'Promoción de muestra',
   },
 ]
 

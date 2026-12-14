@@ -4,7 +4,6 @@ import Facilities from '@/components/sections/Facilities'
 import Hero from '@/components/sections/Hero'
 import Pricing from '@/components/sections/Pricing'
 import Programs from '@/components/sections/Programs'
-import Results from '@/components/sections/Results'
 
 export default function HomePage() {
   return (
@@ -12,7 +11,6 @@ export default function HomePage() {
       <Hero />
       <About />
       <Programs />
-      <Results />
       <Facilities />
       <Pricing />
       <Contact />

@@ -27,17 +27,6 @@ export interface Program {
   topics: string[]
 }
 
-export interface Stat {
-  value: string
-  label: string
-}
-
-export interface Testimonial {
-  quote: string
-  author: string
-  detail: string
-}
-
 export interface Facility {
   image: string
   title: string
