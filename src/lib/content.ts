@@ -63,6 +63,13 @@ export const facilities: Facility[] = [
   { image: aula, title: 'Aula académica', alt: 'Ilustración de alumnos en clase' },
 ]
 
+export const steps = [
+  { title: 'Diagnóstico', text: 'Medimos tu punto de partida: físico y académico.' },
+  { title: 'Tu plan', text: 'Armamos tu cronograma según lo que necesitas reforzar.' },
+  { title: 'Progresión', text: 'Entrenas y estudias cada semana con seguimiento cercano.' },
+  { title: 'Simulacros', text: 'Ensayos cronometrados antes de cada convocatoria.' },
+]
+
 // Precios en soles.
 export const vacancies = 40
 
@@ -94,5 +101,34 @@ export const plans: Plan[] = [
     price: 300,
     period: 'al mes',
     features: ['Razonamiento', 'Cultura general', 'Simulacros tipo examen'],
+  },
+]
+
+const priceList = plans.map((plan) => `${plan.name}: S/ ${plan.price} ${plan.period}`).join('. ')
+
+export const faqs = [
+  {
+    question: '¿Cuántas vacantes hay?',
+    answer: `Solo ${vacancies}. Trabajamos con un grupo reducido para acompañar a cada alumno.`,
+  },
+  { question: '¿Cuánto cuestan los planes?', answer: `${priceList}.` },
+  {
+    question: '¿Tengo que saber nadar?',
+    answer:
+      'No es necesario para empezar: el programa de natación sirve para aprender o mejorar tu nado. Viene en el Plan Físico y en el Plan Integral.',
+  },
+  {
+    question: '¿Puedo llevar solo la preparación académica?',
+    answer: 'Sí. El Plan Académico incluye razonamiento, cultura general y simulacros tipo examen.',
+  },
+  {
+    question: '¿La academia pertenece a la Policía Nacional del Perú?',
+    answer:
+      'No. Somos una academia privada de preparación y no pertenecemos ni representamos a la PNP.',
+  },
+  {
+    question: '¿Cómo me inscribo?',
+    answer:
+      'Elige tu plan y envíanos el formulario de contacto. Te respondemos con los pasos de la matrícula.',
   },
 ]

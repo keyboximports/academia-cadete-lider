@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /panel/
+
+Sitemap: https://academia-cadete-lider.netlify.app/sitemap.xml

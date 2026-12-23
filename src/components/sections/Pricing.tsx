@@ -6,6 +6,7 @@ import SectionHeading from '@/components/ui/SectionHeading'
 import { buttonClass } from '@/lib/button'
 import { cn } from '@/lib/cn'
 import { plans, vacancies } from '@/lib/content'
+import { registrationOpen } from '@/lib/site'
 
 export default function Pricing() {
   return (
@@ -47,7 +48,11 @@ export default function Pricing() {
                     ))}
                   </ul>
                   <Link
-                    to="/registro"
+                    to={
+                      registrationOpen
+                        ? '/registro'
+                        : { pathname: '/', search: `?plan=${plan.id}`, hash: '#contacto' }
+                    }
                     className={buttonClass(plan.featured ? 'arena' : 'primary')}
                     aria-label={`Matricularme en ${plan.name}`}
                   >

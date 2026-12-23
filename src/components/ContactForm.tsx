@@ -1,12 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useSearchParams } from 'react-router-dom'
 import { CheckboxField, TextArea, TextField } from '@/components/ui/FormField'
 import Honeypot from '@/components/ui/Honeypot'
 import Notice from '@/components/ui/Notice'
 import { SPAM_MESSAGE, useSpamGuard } from '@/hooks/useSpamGuard'
 import { buttonClass } from '@/lib/button'
 import { submitContact, type ContactResult } from '@/lib/contact'
+import { plans } from '@/lib/content'
 import { contactSchema, type ContactValues } from '@/lib/schemas'
 import { contactCooldownSeconds, markContactSent } from '@/lib/spam'
 
@@ -18,12 +20,24 @@ export default function ContactForm() {
     register,
     handleSubmit,
     reset,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
     mode: 'onTouched',
     defaultValues: { name: '', email: '', phone: '', message: '', consent: false },
   })
+
+  // Al elegir un plan, el mensaje llega escrito (sin pisar lo que la persona ya redactó).
+  const [params] = useSearchParams()
+  const plan = plans.find((item) => item.id === params.get('plan'))
+  useEffect(() => {
+    if (!plan) return
+    const current = getValues('message')
+    if (current && !current.startsWith('Hola, quiero matricularme en el ')) return
+    setValue('message', `Hola, quiero matricularme en el ${plan.name}.`)
+  }, [plan, getValues, setValue])
 
   const onSubmit = handleSubmit(async (values) => {
     setFailure('')

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Container from '@/components/ui/Container'
 import { navItems, site } from '@/lib/site'
 
-const pending = 'Por completar'
+const social = site.social.filter((item) => item.url)
 // Secciones que se muestran en el menú superior pero no en el pie.
 const hiddenInFooter = ['/#academia']
 const footerItems = navItems.filter((item) => !hiddenInFooter.includes(item.to))
@@ -16,22 +16,17 @@ export default function Footer() {
           <p className="mt-2 text-sm">
             Preparación física y académica para postulantes a la PNP. {site.city}.
           </p>
-          <ul
-            className="mt-4 flex flex-wrap gap-4 text-sm font-semibold"
-            aria-label="Redes sociales"
-          >
-            {site.social.map(({ label, url }) => (
-              <li key={label}>
-                {url ? (
+          {social.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-4 text-sm font-semibold" aria-label="Redes">
+              {social.map(({ label, url }) => (
+                <li key={label}>
                   <a href={url} target="_blank" rel="noreferrer" className="hover:text-arena">
                     {label}
                   </a>
-                ) : (
-                  <span className="text-arena">{label} (pronto)</span>
-                )}
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <nav aria-label="Pie de página">
           <p className="font-display text-2xl uppercase text-arena">Secciones</p>
@@ -46,17 +41,12 @@ export default function Footer() {
           </ul>
         </nav>
         <div className="text-sm">
-          <p className="font-display text-2xl uppercase text-arena">Datos legales</p>
-          <dl className="mt-2 space-y-1">
-            <div>
-              <dt className="inline font-semibold">Razón social: </dt>
-              <dd className="inline">{site.legalName || pending}</dd>
-            </div>
-            <div>
-              <dt className="inline font-semibold">RUC: </dt>
-              <dd className="inline">{site.ruc || pending}</dd>
-            </div>
-          </dl>
+          <p className="font-display text-2xl uppercase text-arena">Información legal</p>
+          {(site.legalName || site.ruc) && (
+            <p className="mt-2">
+              {site.legalName} {site.ruc && `· RUC ${site.ruc}`}
+            </p>
+          )}
           <Link to="/legal" className="mt-3 inline-block underline hover:text-arena">
             Privacidad y términos
           </Link>

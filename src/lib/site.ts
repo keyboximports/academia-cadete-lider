@@ -16,6 +16,14 @@ export const site = {
   ],
 }
 
+/**
+ * Cambia a true cuando Supabase tenga un correo (SMTP) propio. Antes de eso el registro
+ * público no puede enviar la confirmación, así que las postulaciones van al formulario.
+ */
+export const registrationOpen = false
+
+export const applyPath = registrationOpen ? '/registro' : '/#contacto'
+
 export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
   site.address || 'Trujillo, La Libertad, Perú',
 )}&output=embed`

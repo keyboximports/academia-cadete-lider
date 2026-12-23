@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import AuthProvider from '@/components/AuthProvider'
 import { GuestRoute, ProtectedRoute } from '@/components/RouteGuards'
@@ -5,15 +6,16 @@ import AuthLayout from '@/layouts/AuthLayout'
 import DashboardLayout from '@/layouts/DashboardLayout'
 import SiteLayout from '@/layouts/SiteLayout'
 import HomePage from '@/pages/HomePage'
-import LegalPage from '@/pages/LegalPage'
-import LoginPage from '@/pages/LoginPage'
-import NewPasswordPage from '@/pages/NewPasswordPage'
-import NotFoundPage from '@/pages/NotFoundPage'
-import ClassesPage from '@/pages/panel/ClassesPage'
-import ProfilePage from '@/pages/panel/ProfilePage'
-import ProgressPage from '@/pages/panel/ProgressPage'
-import RecoverPage from '@/pages/RecoverPage'
-import RegisterPage from '@/pages/RegisterPage'
+
+const LegalPage = lazy(() => import('@/pages/LegalPage'))
+const LoginPage = lazy(() => import('@/pages/LoginPage'))
+const NewPasswordPage = lazy(() => import('@/pages/NewPasswordPage'))
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+const ClassesPage = lazy(() => import('@/pages/panel/ClassesPage'))
+const ProfilePage = lazy(() => import('@/pages/panel/ProfilePage'))
+const ProgressPage = lazy(() => import('@/pages/panel/ProgressPage'))
+const RecoverPage = lazy(() => import('@/pages/RecoverPage'))
+const RegisterPage = lazy(() => import('@/pages/RegisterPage'))
 
 export default function App() {
   return (

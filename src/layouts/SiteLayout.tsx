@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
@@ -16,7 +17,9 @@ export default function SiteLayout() {
       <ScrollManager />
       <Header />
       <main id="contenido" className="flex-1">
-        <Outlet />
+        <Suspense fallback={<p className="p-10 text-center">Cargando…</p>}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <WhatsAppButton />

@@ -5,7 +5,7 @@ import Container from '@/components/ui/Container'
 import Icon from '@/components/ui/Icon'
 import { useAuth } from '@/hooks/useAuth'
 import { buttonClass } from '@/lib/button'
-import { navItems } from '@/lib/site'
+import { applyPath, navItems } from '@/lib/site'
 
 export default function Header() {
   const { user } = useAuth()
@@ -60,7 +60,7 @@ export default function Header() {
             {user ? 'Mi panel' : 'Iniciar sesión'}
           </Link>
           {!user && (
-            <Link to="/registro" className={buttonClass('arena')}>
+            <Link to={applyPath} className={buttonClass('arena')}>
               Postula ahora
             </Link>
           )}

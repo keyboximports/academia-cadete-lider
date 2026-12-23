@@ -13,11 +13,6 @@ const pillars: { icon: IconName; title: string; text: string }[] = [
     text: 'Formar postulantes con condición física, base académica y carácter para afrontar el proceso de admisión a la PNP.',
   },
   {
-    icon: 'circuit',
-    title: 'Trayectoria',
-    text: 'Un método de trabajo por promociones: diagnóstico inicial, progresión semanal y simulacros antes de cada convocatoria.',
-  },
-  {
     icon: 'pin',
     title: 'En Trujillo',
     text: `Entrenamos en ${site.city}, con jornadas en campo abierto y clases presenciales.`,
@@ -46,7 +41,7 @@ export default function About() {
             <strong className="text-arena">que ingreses a la primera.</strong>
           </p>
         </Reveal>
-        <ul className="grid gap-6 md:grid-cols-3">
+        <ul className="grid gap-6 md:grid-cols-2">
           {pillars.map((pillar) => (
             <li key={pillar.title}>
               <Reveal className="h-full border-t-8 border-verde bg-arena/30 p-6">

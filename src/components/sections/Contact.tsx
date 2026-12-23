@@ -33,15 +33,10 @@ export default function Contact() {
               <Icon name="pin" className="h-5 w-5 text-verde" />
               {site.address || site.city}
             </p>
-            {whatsapp ? (
+            {whatsapp && (
               <a href={whatsapp} target="_blank" rel="noreferrer" className={buttonClass()}>
                 <Icon name="whatsapp" /> Escríbenos por WhatsApp
               </a>
-            ) : (
-              <p className="flex items-center gap-2">
-                <Icon name="whatsapp" className="h-5 w-5 text-verde" />
-                WhatsApp: número por confirmar
-              </p>
             )}
           </div>
         </div>
