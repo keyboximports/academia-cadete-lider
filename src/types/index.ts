@@ -1,18 +1,4 @@
-export type IconName =
-  | 'circuit'
-  | 'stopwatch'
-  | 'target'
-  | 'brain'
-  | 'book'
-  | 'compass'
-  | 'waves'
-  | 'pin'
-  | 'mail'
-  | 'whatsapp'
-  | 'menu'
-  | 'close'
-  | 'check'
-  | 'alert'
+export type IconName = 'pin' | 'mail' | 'whatsapp' | 'menu' | 'close' | 'check' | 'alert'
 
 export interface NavItem {
   label: string
@@ -20,7 +6,6 @@ export interface NavItem {
 }
 
 export interface Program {
-  icon: IconName
   area: 'Física' | 'Académica'
   title: string
   description: string

@@ -5,6 +5,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  ::selection {
+    @apply bg-arena text-grafito;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -27,12 +32,42 @@
 }
 
 @layer components {
-  .stripes {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      theme('colors.arena') 0 16px,
-      theme('colors.grafito') 16px 32px
-    );
+  /*
+   * El doble galón del logotipo a gran escala: la foto ocupa el primero
+   * y una cinta arena forma el segundo.
+   */
+  .insignia {
+    @apply relative aspect-[4/5];
+  }
+
+  .insignia-foto {
+    @apply absolute inset-x-0 top-0 h-[88%];
+    clip-path: polygon(50% 0, 100% 20%, 100% 100%, 50% 80%, 0 100%, 0 20%);
+  }
+
+  .insignia-cinta {
+    @apply absolute inset-x-0 bottom-0 h-[25.6%] bg-arena;
+    clip-path: polygon(50% 0, 100% 68.75%, 100% 100%, 50% 31.25%, 0 100%, 0 68.75%);
+  }
+
+  /* Imprime cualquier foto a dos tintas: luces arena, sombras grafito. */
+  .duotono {
+    @apply isolate bg-arena;
+  }
+
+  .duotono img {
+    filter: grayscale(1) brightness(1.45) contrast(1.08);
+    mix-blend-mode: multiply;
+  }
+
+  .duotono::after {
+    @apply absolute inset-0 bg-grafito;
+    content: '';
+    mix-blend-mode: lighten;
+  }
+
+  .corte-galon {
+    clip-path: polygon(50% 0, 100% 3rem, 100% 100%, 0 100%, 0 3rem);
   }
 
   .meter {
@@ -49,5 +84,68 @@
 
   .meter::-moz-progress-bar {
     @apply bg-verde;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entra-linea {
+    animation: subir 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .entra-linea:nth-child(2) {
+    animation-delay: 0.09s;
+  }
+
+  .insignia-foto {
+    animation: desplegar 0.9s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .insignia-cinta {
+    animation: ascender 0.9s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* Los 40 cadetes entran en formación al bajar. Sin soporte, aparecen ya formados. */
+  @supports (animation-timeline: view()) {
+    .formacion > li {
+      animation: formar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+
+    .formacion > li:nth-child(even) {
+      animation-range: entry 0% cover 28%;
+    }
+
+    .formacion > li:nth-child(3n) {
+      animation-range: entry 0% cover 33%;
+    }
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
+
+@keyframes desplegar {
+  from {
+    opacity: 0;
+    transform: translateY(12%);
+  }
+}
+
+@keyframes ascender {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+@keyframes formar {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
   }
 }

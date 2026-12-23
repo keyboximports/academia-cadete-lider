@@ -86,7 +86,11 @@ export default function ContactForm() {
         error={errors.consent?.message}
         {...register('consent')}
       />
-      <button type="submit" disabled={isSubmitting} className={buttonClass('primary', 'w-full')}>
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className={buttonClass('primary', 'min-h-14 w-full')}
+      >
         {isSubmitting ? 'Enviando…' : 'Enviar consulta'}
       </button>
       <div aria-live="polite">

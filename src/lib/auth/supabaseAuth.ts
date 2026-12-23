@@ -1,5 +1,5 @@
 import type { AuthError, User } from '@supabase/supabase-js'
-import { getSupabase } from '@/lib/supabase'
+import { getSupabase, mayHaveSession, onSupabaseReady } from '@/lib/supabase'
 import type { AuthService, AuthUser } from './types'
 
 const messages: Record<string, string> = {
@@ -26,23 +26,23 @@ const toUser = (user: User | undefined | null): AuthUser | null =>
 
 export const supabaseAuth: AuthService = {
   async getUser() {
+    // Quien solo visita la página no descarga el SDK.
+    if (!mayHaveSession()) return null
     const supabase = await getSupabase()
     const { data } = await supabase.auth.getSession()
     return toUser(data.session?.user)
   },
 
   onChange(callback) {
-    let cancelled = false
     let unsubscribe = () => {}
-    void getSupabase().then((supabase) => {
-      if (cancelled) return
+    const cancel = onSupabaseReady((supabase) => {
       const { data } = supabase.auth.onAuthStateChange((_event, session) =>
         callback(toUser(session?.user)),
       )
       unsubscribe = () => data.subscription.unsubscribe()
     })
     return () => {
-      cancelled = true
+      cancel()
       unsubscribe()
     }
   },

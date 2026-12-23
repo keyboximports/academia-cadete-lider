@@ -34,13 +34,13 @@ npm run dev
 
 La app queda en `http://localhost:5173`.
 
-| Comando           | Qué hace                        |
-| ----------------- | ------------------------------- |
-| `npm run dev`     | Servidor de desarrollo          |
-| `npm run build`   | Verifica tipos y genera `dist/` |
-| `npm run preview` | Sirve el build localmente       |
-| `npm run lint`    | ESLint                          |
-| `npm run format`  | Prettier                        |
+| Comando           | Qué hace                                                   |
+| ----------------- | ---------------------------------------------------------- |
+| `npm run dev`     | Servidor de desarrollo                                     |
+| `npm run build`   | Verifica tipos, genera `dist/` y dibuja la portada en HTML |
+| `npm run preview` | Sirve el build localmente                                  |
+| `npm run lint`    | ESLint                                                     |
+| `npm run format`  | Prettier                                                   |
 
 ## Variables de entorno
 
@@ -101,7 +101,7 @@ las tablas correspondientes en Supabase.
 src/
 ├── assets/       Ilustraciones SVG
 ├── components/   UI reutilizable y secciones de la portada
-├── hooks/        useAuth, useReveal
+├── hooks/        useAuth, useActiveSection, useSpamGuard
 ├── layouts/      Sitio, autenticación y panel
 ├── lib/          Contenido, configuración, validaciones y autenticación
 ├── pages/        Vistas por ruta

@@ -8,7 +8,8 @@ import {
 import Icon from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 
-const control = 'w-full border-2 bg-white px-3 py-2 text-base text-grafito'
+const control =
+  'w-full border-2 bg-white px-3 py-3 text-base text-grafito transition-colors hover:border-verde focus:border-verde'
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null
@@ -39,7 +40,7 @@ export function TextField({
       <input
         {...props}
         id={id}
-        className={cn(control, error ? 'border-grafito border-l-8' : 'border-arena')}
+        className={cn(control, error ? 'border-grafito border-l-8' : 'border-grafito/60')}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />
@@ -63,7 +64,7 @@ export function TextArea({
         rows={4}
         {...props}
         id={id}
-        className={cn(control, error ? 'border-grafito border-l-8' : 'border-arena')}
+        className={cn(control, error ? 'border-grafito border-l-8' : 'border-grafito/60')}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />

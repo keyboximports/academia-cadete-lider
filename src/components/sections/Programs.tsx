@@ -1,52 +1,71 @@
 import Container from '@/components/ui/Container'
-import Icon from '@/components/ui/Icon'
-import Reveal from '@/components/ui/Reveal'
 import SectionHeading from '@/components/ui/SectionHeading'
+import { cn } from '@/lib/cn'
 import { programs } from '@/lib/content'
+import type { Program } from '@/types'
 
-export default function Programs() {
+interface FrontProps {
+  title: string
+  area: Program['area']
+  board?: boolean
+}
+
+function Front({ title, area, board = false }: FrontProps) {
   return (
-    <section id="programas" className="on-dark scroll-mt-16 bg-verde py-20">
-      <Container>
-        <Reveal>
-          <SectionHeading
-            onDark
-            eyebrow="Programas"
-            title="Cuerpo y mente en formación"
-            description="Dos frentes de trabajo para un solo objetivo."
-          />
-        </Reveal>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {programs.map((program) => (
-            <li key={program.title}>
-              <Reveal className="h-full">
-                <article className="h-full border-2 border-arena bg-white p-6 transition-transform hover:-translate-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="bg-verde p-3 text-arena">
-                      <Icon name={program.icon} className="h-8 w-8" />
-                    </span>
-                    <span className="bg-arena px-3 py-1 text-xs font-bold uppercase tracking-widest">
-                      {program.area}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-display text-3xl uppercase leading-none">
-                    {program.title}
-                  </h3>
-                  <p className="mt-2 text-sm">{program.description}</p>
-                  <ul className="mt-4 space-y-1 text-sm font-medium">
+    <div className={cn('flex', board ? 'on-dark bg-verde text-white' : 'bg-arena text-grafito')}>
+      <div
+        className={cn(
+          'flex w-full flex-col px-5 py-14 sm:px-8 lg:max-w-[40rem] lg:px-10 lg:py-20',
+          !board && 'lg:ml-auto',
+        )}
+      >
+        <h3 className={cn('font-display text-cifra uppercase', board && 'text-arena')}>{title}</h3>
+        <ul className="mt-6 flex flex-1 flex-col">
+          {programs
+            .filter((program) => program.area === area)
+            .map((program) => (
+              <li
+                key={program.title}
+                className={cn(
+                  'grid flex-1 content-start gap-x-8 gap-y-2 border-t-2 py-6 sm:grid-cols-2',
+                  board ? 'border-arena/40' : 'border-grafito/30',
+                )}
+              >
+                <h4 className="text-balance font-display text-4xl uppercase leading-none">
+                  {program.title}
+                </h4>
+                <div>
+                  <p>{program.description}</p>
+                  <ul className={cn('mt-3 text-sm font-semibold', board && 'text-arena')}>
                     {program.topics.map((topic) => (
-                      <li key={topic} className="flex gap-2">
-                        <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-verde" />
+                      <li key={topic} className="py-0.5">
                         {topic}
                       </li>
                     ))}
                   </ul>
-                </article>
-              </Reveal>
-            </li>
-          ))}
+                </div>
+              </li>
+            ))}
         </ul>
+      </div>
+    </div>
+  )
+}
+
+export default function Programs() {
+  return (
+    <section id="programas">
+      <Container className="py-16 lg:py-20">
+        <SectionHeading
+          title="Cuerpo y mente en formación"
+          description="Dos frentes de trabajo para un solo objetivo."
+          className="max-w-none"
+        />
       </Container>
+      <div className="grid lg:grid-cols-2">
+        <Front title="En el campo" area="Física" />
+        <Front title="En el aula" area="Académica" board />
+      </div>
     </section>
   )
 }

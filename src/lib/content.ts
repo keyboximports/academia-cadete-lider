@@ -6,49 +6,42 @@ import type { Facility, Plan, Program } from '@/types'
 
 export const programs: Program[] = [
   {
-    icon: 'circuit',
     area: 'Física',
     title: 'Circuitos de instrucción',
     description: 'Estaciones de fuerza, agilidad y coordinación al aire libre.',
     topics: ['Barras y planchas', 'Abdominales', 'Trepa de soga y obstáculos'],
   },
   {
-    icon: 'stopwatch',
     area: 'Física',
     title: 'Resistencia y velocidad',
     description: 'Progresiones de carrera con control de tiempos semana a semana.',
     topics: ['Fondo', 'Series de velocidad', 'Acondicionamiento general'],
   },
   {
-    icon: 'waves',
     area: 'Física',
     title: 'Natación',
     description: 'Aprende o mejora tu nado para afrontar la prueba en piscina con seguridad.',
     topics: ['Técnica de nado', 'Respiración y resistencia', 'Control de tiempos'],
   },
   {
-    icon: 'target',
     area: 'Física',
     title: 'Simulacros de pruebas PNP',
     description: 'Ensayos cronometrados de las pruebas de esfuerzo para llegar sin sorpresas.',
     topics: ['Medición de marcas', 'Técnica de ejecución', 'Plan de mejora individual'],
   },
   {
-    icon: 'brain',
     area: 'Académica',
     title: 'Razonamiento',
     description: 'Método y velocidad para resolver bajo presión.',
     topics: ['Razonamiento matemático', 'Razonamiento verbal', 'Simulacros tipo examen'],
   },
   {
-    icon: 'book',
     area: 'Académica',
     title: 'Cultura general',
     description: 'Los temas de conocimiento que todo postulante debe dominar.',
     topics: ['Historia y geografía del Perú', 'Educación cívica', 'Actualidad'],
   },
   {
-    icon: 'compass',
     area: 'Académica',
     title: 'Orientación al postulante',
     description: 'Acompañamiento para organizar tu preparación y tus requisitos.',
@@ -57,10 +50,22 @@ export const programs: Program[] = [
 ]
 
 export const facilities: Facility[] = [
-  { image: circuito, title: 'Pista y circuito', alt: 'Ilustración de cadetes corriendo' },
-  { image: barras, title: 'Zona de barras', alt: 'Ilustración de cadetes haciendo dominadas' },
-  { image: natacion, title: 'Natación', alt: 'Ilustración de un cadete nadando en piscina' },
-  { image: aula, title: 'Aula académica', alt: 'Ilustración de alumnos en clase' },
+  {
+    image: circuito,
+    title: 'Pista y circuito',
+    alt: 'Ilustración de una pista de atletismo con vallas frente a los cerros',
+  },
+  {
+    image: barras,
+    title: 'Zona de barras',
+    alt: 'Ilustración de una hilera de barras y una soga para trepar',
+  },
+  {
+    image: natacion,
+    title: 'Natación',
+    alt: 'Ilustración de una piscina con carriles y banderines',
+  },
+  { image: aula, title: 'Aula académica', alt: 'Ilustración de un aula con carpetas y pizarra' },
 ]
 
 export const steps = [

@@ -9,7 +9,7 @@ const footerItems = navItems.filter((item) => !hiddenInFooter.includes(item.to))
 
 export default function Footer() {
   return (
-    <footer className="on-dark border-t-8 border-arena bg-grafito text-white">
+    <footer className="on-dark overflow-hidden bg-grafito text-white">
       <Container className="grid gap-10 py-12 md:grid-cols-3">
         <div>
           <p className="font-display text-3xl uppercase">{site.name}</p>
@@ -52,12 +52,18 @@ export default function Footer() {
           </Link>
         </div>
       </Container>
-      <Container className="border-t border-arena/40 py-4 text-xs">
-        <p>
+      <Container className="py-4 text-xs">
+        <p suppressHydrationWarning>
           © {new Date().getFullYear()} {site.name}. Academia privada de preparación; no pertenece ni
           representa a la Policía Nacional del Perú.
         </p>
       </Container>
+      <p
+        className="-mb-[3.5vw] mt-4 select-none whitespace-nowrap text-center font-display text-[21vw] uppercase leading-none text-verde"
+        aria-hidden="true"
+      >
+        Cadete Líder
+      </p>
     </footer>
   )
 }

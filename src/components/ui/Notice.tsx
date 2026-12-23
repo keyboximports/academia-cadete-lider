@@ -12,7 +12,7 @@ export default function Notice({
   return (
     <div
       className={cn(
-        'flex items-start gap-3 border-l-8 border-verde bg-arena p-4 text-sm font-medium text-grafito',
+        'flex items-start gap-3 border-l-8 border-verde bg-arena p-4 text-sm font-semibold text-grafito',
         className,
       )}
     >

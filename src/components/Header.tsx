@@ -3,13 +3,16 @@ import { Link, useLocation } from 'react-router-dom'
 import Logo from '@/components/Logo'
 import Container from '@/components/ui/Container'
 import Icon from '@/components/ui/Icon'
+import { useActiveSection } from '@/hooks/useActiveSection'
 import { useAuth } from '@/hooks/useAuth'
 import { buttonClass } from '@/lib/button'
+import { cn } from '@/lib/cn'
 import { applyPath, navItems } from '@/lib/site'
 
 export default function Header() {
   const { user } = useAuth()
   const location = useLocation()
+  const active = useActiveSection(location.pathname)
   const [menu, setMenu] = useState({ open: false, location })
   // Cualquier navegación (enlace, atrás o adelante) cierra el menú.
   if (menu.location !== location) setMenu({ open: false, location })
@@ -26,7 +29,7 @@ export default function Header() {
   }, [open])
 
   return (
-    <header className="on-dark sticky top-0 z-40 border-b-4 border-arena bg-verde">
+    <header className="on-dark sticky top-0 z-40 border-b border-arena/40 bg-verde">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Logo />
         <button
@@ -42,25 +45,30 @@ export default function Header() {
         <nav
           id="menu-principal"
           aria-label="Principal"
-          className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto border-b-4 border-arena bg-verde p-4 xl:static xl:flex xl:flex-row xl:items-center xl:gap-5 xl:border-0 xl:p-0`}
+          className={cn(
+            open ? 'flex' : 'hidden',
+            'absolute inset-x-0 top-full h-[calc(100dvh-4rem)] flex-col gap-2 overflow-y-auto bg-verde px-5 py-8 sm:px-8',
+            'xl:static xl:flex xl:h-auto xl:flex-row xl:items-center xl:gap-6 xl:overflow-visible xl:p-0',
+          )}
         >
           {navItems.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="py-2 text-sm font-semibold text-white underline-offset-8 hover:text-arena hover:underline"
+              aria-current={active && item.to === `/#${active}` ? 'true' : undefined}
+              className="py-2 font-display text-4xl uppercase text-white decoration-arena decoration-2 underline-offset-8 hover:text-arena aria-[current]:underline xl:font-sans xl:text-sm xl:font-semibold xl:normal-case"
             >
               {item.label}
             </Link>
           ))}
           <Link
             to={user ? '/panel/perfil' : '/ingresar'}
-            className="py-2 text-sm font-bold text-arena underline-offset-8 hover:underline"
+            className="py-2 text-lg font-bold text-arena underline-offset-8 hover:underline xl:text-sm"
           >
             {user ? 'Mi panel' : 'Iniciar sesión'}
           </Link>
           {!user && (
-            <Link to={applyPath} className={buttonClass('arena')}>
+            <Link to={applyPath} className={buttonClass('arena', 'mt-4 xl:mt-0')}>
               Postula ahora
             </Link>
           )}
